@@ -176,59 +176,105 @@ function copiarWhatsAppPagos() {
     copiarTexto(texto, 'Comparativa copiada para WhatsApp');
 }
 
-/* 3. Conversión de divisas (criterios: ARS↔USD por MEP;
-   EUR/MXN→USD por la misma aproximación del código original;
-   combinaciones no contempladas muestran el monto sin convertir) */
-function calcularDivisas(evento) {
+/* 3. Conversión de divisas en tiempo real
+   Fuente: ExchangeRate-API pública (https://open.er-api.com), 100%
+   gratuita y sin requerir clave. Al cargar la página se consultan las
+   tasas y se muestra la paridad de las monedas elegidas; al convertir
+   se consulta de nuevo para que el resultado sea siempre en tiempo real.
+   Si la API falla, se respalda con la última tasa obtenida. */
+
+const API_DIVISAS = 'https://open.er-api.com/v6/latest/USD';
+let cacheDivisas = null; // { rates, obtenidoEn } — evita saturar la API
+
+// Obtiene las tasas desde la API; con `fresca` ignora la caché local.
+async function obtenerDivisas(fresca) {
+    if (!fresca && cacheDivisas && Date.now() - cacheDivisas.obtenidoEn < 60000) {
+        return cacheDivisas;
+    }
+    const respuesta = await fetch(API_DIVISAS);
+    if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+    const datos = await respuesta.json();
+    if (datos.result !== 'success' || !datos.rates) throw new Error('Respuesta inválida de la API');
+    cacheDivisas = { rates: datos.rates, obtenidoEn: Date.now() };
+    return cacheDivisas;
+}
+
+// Muestra la paridad en vivo de las monedas seleccionadas.
+async function actualizarParidad() {
+    const estado = document.getElementById('estadoDivisas');
+    const origen = document.getElementById('monedaOrig').value;
+    const destino = document.getElementById('monedaDest').value;
+
+    if (origen === destino) {
+        estado.textContent = 'Elegí dos monedas distintas para ver la tasa en vivo.';
+        return;
+    }
+
+    try {
+        const datos = await obtenerDivisas(false);
+        const tasa = datos.rates[destino] / datos.rates[origen];
+        estado.textContent =
+            'Cotización en vivo: 1 ' + origen + ' = ' + fmt(tasa, 6) + ' ' + destino +
+            ' · ' + new Date(datos.obtenidoEn).toLocaleTimeString('es-AR');
+    } catch (e) {
+        estado.textContent = 'Sin conexión con la API de cotizaciones. Se reintentará al convertir.';
+    }
+}
+
+async function calcularDivisas(evento) {
     evento.preventDefault();
 
     const monto = leerNumero('inputMonto');
-    const monedaOrig = document.getElementById('monedaOrig').value;
-    const monedaDest = document.getElementById('monedaDest').value;
-    const cotizacion = leerNumero('cotizacion') || 2000;
+    const origen = document.getElementById('monedaOrig').value;
+    const destino = document.getElementById('monedaDest').value;
     const aviso = document.getElementById('avisoDivisas');
 
-    let resultado;
-    if (monedaOrig === 'ARS' && monedaDest === 'USD') {
-        resultado = monto / cotizacion;
-        aviso.textContent = '';
-    } else if (monedaOrig === 'USD' && monedaDest === 'ARS') {
-        resultado = monto * cotizacion;
-        aviso.textContent = '';
-    } else if (monedaOrig === 'EUR' && monedaDest === 'USD') {
-        resultado = monto * (2100 / cotizacion);
-        aviso.textContent = '';
-    } else if (monedaOrig === 'MXN' && monedaDest === 'USD') {
-        resultado = monto * (2100 / cotizacion);
-        aviso.textContent = '';
-    } else {
-        resultado = monto;
-        aviso.textContent = 'Combinación no contemplada: monto sin convertir.';
+    let datos;
+    try {
+        datos = await obtenerDivisas(true); // consulta fresca en cada conversión
+    } catch (e) {
+        mostrarToast('No se pudo obtener la cotización en tiempo real.');
+        return;
     }
 
-    document.getElementById('valResultado').textContent = fmt(resultado, 2) + ' ' + monedaDest;
+    if (!datos.rates[origen] || !datos.rates[destino]) {
+        mostrarToast('Moneda no disponible en la cotización.');
+        return;
+    }
+
+    const tasa = datos.rates[destino] / datos.rates[origen];
+    const resultado = monto * tasa;
+
+    document.getElementById('valResultado').textContent = fmt(resultado, 2) + ' ' + destino;
+    aviso.textContent = 'Tiempo real · 1 ' + origen + ' = ' + fmt(tasa, 6) + ' ' + destino;
 }
 
-function copiarWhatsAppDivisas() {
+async function copiarWhatsAppDivisas() {
     const monto = leerNumero('inputMonto');
-    const monedaOrig = document.getElementById('monedaOrig').value;
-    const monedaDest = document.getElementById('monedaDest').value;
-    const cotizacion = leerNumero('cotizacion') || 2000;
+    const origen = document.getElementById('monedaOrig').value;
+    const destino = document.getElementById('monedaDest').value;
 
-    let resultado;
-    if (monedaOrig === 'ARS' && monedaDest === 'USD') resultado = monto / cotizacion;
-    else if (monedaOrig === 'USD' && monedaDest === 'ARS') resultado = monto * cotizacion;
-    else if (monedaOrig === 'EUR' && monedaDest === 'USD') resultado = monto * (2100 / cotizacion);
-    else if (monedaOrig === 'MXN' && monedaDest === 'USD') resultado = monto * (2100 / cotizacion);
-    else resultado = monto;
+    let datos;
+    try {
+        datos = await obtenerDivisas(true);
+    } catch (e) {
+        datos = cacheDivisas; // respaldo con la última tasa obtenida
+    }
+    if (!datos || !datos.rates[origen] || !datos.rates[destino]) {
+        mostrarToast('Sin cotización disponible para copiar.');
+        return;
+    }
+
+    const tasa = datos.rates[destino] / datos.rates[origen];
+    const resultado = monto * tasa;
 
     const texto = [
-        'CONVERSIÓN DE DIVISAS',
-        'Origen: ' + monedaOrig + ' — $' + fmt(monto),
-        'Destino: ' + monedaDest,
-        'Cotización MEP: ' + fmt(cotizacion),
+        'CONVERSIÓN DE DIVISAS (TIEMPO REAL)',
+        'Monto: ' + fmt(monto) + ' ' + origen,
         '──────────────',
-        'Resultado: ' + fmt(resultado, 2) + ' ' + monedaDest
+        'Tasa: 1 ' + origen + ' = ' + fmt(tasa, 6) + ' ' + destino,
+        'Resultado: ' + fmt(resultado, 2) + ' ' + destino,
+        'Fuente: ExchangeRate-API (gratuita)'
     ].join('\n');
 
     copiarTexto(texto, 'Conversión copiada para WhatsApp');
@@ -345,11 +391,83 @@ function copiarWhatsAppImpresion() {
 }
 
 /* ---------- Navegación entre apartados ---------- */
+/* La sección activa se marca con la clase .is-active (el CSS solo
+   muestra esa sección); así el inicio queda con los dos botones de
+   acceso y las calculadoras solo aparecen al entrar en cada apartado */
 function showSection(sectionId) {
     document.querySelectorAll('.nav-item').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.dataset.section === sectionId);
     });
     document.querySelectorAll('section').forEach(function (sec) {
-        sec.style.display = sec.id === sectionId ? 'block' : 'none';
+        sec.classList.toggle('is-active', sec.id === sectionId);
     });
+}
+
+/* ---------- Arranque de la aplicación ---------- */
+function iniciarApp() {
+    // Asegura que el inicio muestre solo los dos botones de acceso
+    showSection('index');
+
+    // Precarga la cotización en vivo y recalcula al cambiar las monedas
+    actualizarParidad();
+    document.getElementById('monedaOrig').addEventListener('change', actualizarParidad);
+    document.getElementById('monedaDest').addEventListener('change', actualizarParidad);
+
+    // Service worker: deja la app disponible también sin conexión
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(function (e) {
+            console.warn('No se pudo registrar el service worker:', e);
+        });
+    }
+
+    // Si ya se está usando como app instalada, el botón de instalar sobra
+    const botonInstalar = document.getElementById('btnInstalar');
+    if (botonInstalar && window.matchMedia('(display-mode: standalone)').matches) {
+        botonInstalar.hidden = true;
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarApp);
+} else {
+    iniciarApp();
+}
+
+/* ---------- Instalar la web como app (PWA) ----------
+   El botón "Instalar app" de la cabecera usa el prompt nativo del
+   navegador cuando este está disponible (Android, Chrome, Edge).
+   En iPhone el navegador no ofrece ese prompt, así que se muestran
+   las instrucciones de "Agregar a la pantalla de inicio". */
+
+let promptInstalacion = null; // se completa con el evento beforeinstallprompt
+
+window.addEventListener('beforeinstallprompt', function (evento) {
+    // Evitamos el prompt automático y lo guardamos para el botón
+    evento.preventDefault();
+    promptInstalacion = evento;
+});
+
+function esIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.userAgent.indexOf('Mac') !== -1 && navigator.maxTouchPoints > 1);
+}
+
+function instalarApp() {
+    if (promptInstalacion) {
+        // El navegador ya ofrece instalar: se muestra su diálogo nativo
+        promptInstalacion.prompt();
+        promptInstalacion.userChoice.then(function (resultado) {
+            if (resultado.outcome === 'accepted') {
+                mostrarToast('¡Instalada! Buscá "VendeAgil" en tu celular.');
+            }
+            promptInstalacion = null;
+        });
+        return;
+    }
+    // Sin prompt nativo: se explican las instrucciones manuales
+    if (esIOS()) {
+        mostrarToast('En iPhone/iPad: Safari → Compartir → "Agregar a la pantalla de inicio"');
+    } else {
+        mostrarToast('Abrí el menú del navegador y elegí "Instalar" o "Agregar a la pantalla de inicio"');
+    }
 }

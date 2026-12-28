@@ -173,10 +173,30 @@ body {
     outline-offset: 2px;
 }
 
+/* Botón "Instalar app": acción de la cabecera para convertir la web
+   en una app instalable (PWA); se realza para distinguirlo del nav */
+.nav-item--instalar {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+}
+
+.nav-item--instalar:hover {
+    background: var(--accent);
+    color: var(--surface);
+}
+
 /* ---------- Secciones ---------- */
+/* Solo la sección con clase .is-active es visible: al cargar la página
+   el inicio muestra únicamente los dos botones de acceso (Comerciante y
+   Emprendedor); las calculadoras aparecen al entrar en cada apartado */
 .section-panel {
+    display: none;
     margin-bottom: 40px;
     animation: editorial-in 0.3s var(--ease);
+}
+
+.section-panel.is-active {
+    display: block;
 }
 
 @keyframes editorial-in {
@@ -214,6 +234,13 @@ body {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+}
+
+/* El inicio solo muestra las dos tarjetas de acceso, centradas */
+.calc-grid--inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+    margin: 0 auto;
 }
 
 .card {
@@ -329,6 +356,7 @@ body {
     grid-template-columns: 1fr 1fr;
     column-gap: 14px;
     row-gap: 8px;
+    margin-bottom: 18px; /* respira entre el último campo y el panel de resultado */
 }
 
 .form-compact .field {
@@ -419,6 +447,13 @@ body {
     font-size: 12.5px;
     font-weight: 400;
     color: var(--result-meta);
+}
+
+/* Línea de estado de la cotización en vivo (Conversión Divisas) */
+.estado-live {
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
 }
 
 /* ---------- Acciones ---------- */
