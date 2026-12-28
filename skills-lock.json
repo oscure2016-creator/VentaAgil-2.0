@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "agent-browser": {
+      "commit": "e461e8e92fc8b90d1952259f52b0351045ee6594",
+      "computedHash": "36cf8ad2cbff53497cd8d3033903cd1f4221f89d26c1c975a7fef01a2e630172",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
+    },
+    "dogfood": {
+      "commit": "e461e8e92fc8b90d1952259f52b0351045ee6594",
+      "computedHash": "098f814c7985901a6aaa8ee3863d9dc8dca5b28d4f83612e8d24f644cb2227b0",
+      "skillPath": "skill-data/dogfood/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "computedHash": "edf605585f50e5244dbdef490f29504575ea87a1f11c9d2e3203f7edc3a211d6",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

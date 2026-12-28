@@ -1,0 +1,596 @@
+/* ============================================================
+   VendeAgil — Estilos principales (v3 · Editorial)
+   Dirección visual "Editorial": minimalismo con personalidad.
+   Tonos fríos (steel/graphito), aire generoso, tipografía
+   refinada, sombras suaves, panel de resultado oscuro y
+   motion suave (ease-out). Íconos SVG dibujados, sin emojis.
+   ============================================================ */
+
+/* ---------- Tokens de diseño ---------- */
+:root {
+    /* Colores (tonos fríos) */
+    --ink:          #1f2933;
+    --ink-soft:     #647583;
+    --accent:       #2f5d8c;
+    --accent-dark:  #275077;
+    --accent-soft:  #e7eef5;
+    --surface:      #ffffff;
+    --line:         #e4e9ee;
+    --page-top:     #f7f9fb;
+    --page-bottom:  #eef2f6;
+
+    /* Panel de resultado (oscuro, frío) */
+    --result-a:     #20304a;
+    --result-b:     #2c4463;
+    --result-text:  #e8eef4;
+    --result-label: #9fb2c6;
+    --result-value: #cfe4f4;
+    --result-meta:  #a9bcd0;
+
+    /* Semántica del resultado (fría y apagada) */
+    --good:         #8fb8dd;
+    --bad:          #d8a7a7;
+
+    /* Geometría y sombras */
+    --radius-lg:    22px;
+    --radius-md:    18px;
+    --radius-sm:    12px;
+    --shadow-soft:  0 1px 2px rgba(31, 41, 51, 0.04), 0 8px 24px rgba(31, 41, 51, 0.07);
+    --shadow-lift:  0 2px 4px rgba(31, 41, 51, 0.05), 0 16px 40px rgba(31, 41, 51, 0.12);
+
+    /* Motion */
+    --ease:         cubic-bezier(0.23, 1, 0.32, 1);
+    --dur:          220ms;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--accent-soft);
+}
+
+/* ---------- Íconos SVG (stroke dibujado a mano, sin emojis) ---------- */
+.ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Contenedor ---------- */
+.container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 34px 24px 48px;
+}
+
+/* ---------- Cabecera: marca + navegación ---------- */
+.shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+}
+
+.brand .ico {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+}
+
+/* El h1 de la marca hereda la tipografía del shell (sin los estilos por defecto del UA) */
+.brand h1 {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tagline {
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color var(--dur) ease-out, background var(--dur) ease-out,
+                border-color var(--dur) ease-out;
+}
+
+.nav-item .ico {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+}
+
+.nav-item:hover {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.nav-item.is-active {
+    color: var(--surface);
+    background: var(--accent);
+    box-shadow: 0 6px 16px rgba(47, 93, 140, 0.28);
+}
+
+.nav-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Secciones ---------- */
+.section-panel {
+    margin-bottom: 40px;
+    animation: editorial-in 0.3s var(--ease);
+}
+
+@keyframes editorial-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.section-head {
+    margin-bottom: 26px;
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+}
+
+.section-sub {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+/* ---------- Grilla de calculadoras ---------- */
+/* Columnas fijas (3 en escritorio) para que las tarjetas de los dos
+   apartados tengan siempre el mismo tamaño entre secciones */
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) ease-out;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+}
+
+/* El formulario llena la tarjeta y el resultado se empuja al pie:
+   así los resultados y los botones quedan alineados entre calculadoras */
+.card form {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* ---------- Cabecera de cada tarjeta ---------- */
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.card-icon .ico {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.6;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.card-desc {
+    margin-top: 3px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+}/* ---------- Formularios ---------- */
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 93, 140, 0.14);
+}
+
+/* Fila de dos campos cortos lado a lado (p. ej. horas + minutos) */
+.field-row {
+    display: flex;
+    gap: 12px;
+}
+
+.field-row input {
+    flex: 1;
+}
+
+/* ---------- Impresión 3D: campos en dos columnas ---------- */
+/* La calculadora de Impresión 3D tiene más campos que las demás; se
+   disponen en una grilla de 2 columnas (los tiempos a ancho completo)
+   con espaciado compacto para que la tarjeta quede similar al resto */
+.form-compact .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 8px;
+}
+
+.form-compact .field {
+    margin-bottom: 0; /* el espaciado vertical lo da el grid */
+}
+
+.form-compact .field label {
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.form-compact .field input,
+.form-compact .field select {
+    padding: 11px 15px;
+}
+
+.form-compact .field-wide {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Panel de resultado (oscuro, frío) ---------- */
+.result {
+    margin-top: auto; /* al pie de la tarjeta: resultados alineados entre calculadoras */
+    min-height: 8.5em; /* altura uniforme: todos los resultados a la misma altura (bordes superior e inferior alineados) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--result-a) 0%, var(--result-b) 100%);
+    color: var(--result-text);
+}
+
+.result-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--result-label);
+}
+
+.result-value {
+    margin-top: 8px;
+    font-size: clamp(1.75rem, 4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--result-value);
+    font-variant-numeric: tabular-nums;
+}
+
+.result-meta {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--result-meta);
+}
+
+.result-meta span {
+    color: var(--surface);
+    font-weight: 600;
+}
+
+/* Filas de comparativa (Medios de Pago) */
+.res-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.res-line .ico {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+}
+
+.res-line--good {
+    color: var(--good);
+}
+
+.res-line--bad {
+    color: var(--bad);
+}
+
+.res-extra {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--result-meta);
+}
+
+/* ---------- Acciones ---------- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.btn {
+    flex: 1;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 200ms var(--ease), background 200ms ease-out,
+                border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.btn .ico {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    border-color: #d4dae0;
+    box-shadow: 0 8px 20px rgba(31, 41, 51, 0.10);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.btn-calc {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+    box-shadow: 0 6px 16px rgba(47, 93, 140, 0.30);
+}
+
+.btn-calc:hover {
+    background: var(--accent-dark);
+    box-shadow: 0 10px 24px rgba(47, 93, 140, 0.38);
+}
+
+/* Botón de copia (WhatsApp): mismo lenguaje que .btn, con realce steel al hover */
+.btn-copy:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    box-shadow: 0 8px 20px rgba(47, 93, 140, 0.12);
+}
+
+/* ---------- Enlaces de las tarjetas del inicio ---------- */
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-weight: 500;
+    font-size: 13.5px;
+    text-decoration: none;
+    color: var(--accent);
+    transition: color 200ms ease-out;
+}
+
+.card-link .ico {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.8;
+}
+
+.card-link:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Aviso de "copiado" (toast) ---------- */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a2228;
+    color: var(--surface);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lift);
+    z-index: 50;
+    animation: toast-in 250ms var(--ease);
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+}
+
+.toast--salir {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+}
+
+/* ---------- Pie de página ---------- */
+.footer {
+    margin-top: 36px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+/* Tablet: 2 columnas (mismo criterio para ambos apartados) */
+@media (max-width: 1023px) and (min-width: 769px) {
+    .calc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 22px 14px 36px;
+    }
+
+    .shell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .calc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 22px 16px;
+    }
+
+    .nav-item {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .btn {
+        min-width: 120px;
+    }
+}
+
+/* ---------- Motion reducido (accesibilidad) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

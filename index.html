@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VendeAgil - Calculadoras de Ventas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="shell">
+            <div class="brand">
+                <h1>
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 6 5 10l-2 3-3-1-3 1-2-3C7 8 9 4 12 2Z"/><circle cx="12" cy="8" r="1.5"/><path d="M10 15l-3 5M14 15l3 5"/></svg>
+                    <span>VendeAgil</span>
+                </h1>
+            </div>
+            <nav class="nav" aria-label="Secciones de la aplicación">
+                <button type="button" class="nav-item is-active" data-section="index" onclick="showSection('index')">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/></svg>
+                    Inicio
+                </button>
+                <button type="button" class="nav-item" data-section="comerciante" onclick="showSection('comerciante')">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 5 3h14l2 5"/><path d="M3 8v12h18V8"/><path d="M3 8h18"/><path d="M8 12v4h3v-4z"/><path d="M13 12v4h3v-4z"/></svg>
+                    Comerciante
+                </button>
+                <button type="button" class="nav-item" data-section="emprendedor" onclick="showSection('emprendedor')">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 6 5 10l-2 3-3-1-3 1-2-3C7 8 9 4 12 2Z"/><circle cx="12" cy="8" r="1.5"/><path d="M10 15l-3 5M14 15l3 5"/></svg>
+                    Emprendedor
+                </button>
+            </nav>
+        </div>
+        <p class="tagline">Calculadoras profesionales para comerciantes y emprendedores</p>
+
+        <section id="index" class="section-panel">
+            <div class="section-head">
+                <h2 class="section-title">Bienvenido a VendeAgil</h2>
+                <p class="section-sub">Selecciona una sección para usar las herramientas específicas</p>
+            </div>
+            <div class="calc-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 5 3h14l2 5"/><path d="M3 8v12h18V8"/><path d="M3 8h18"/><path d="M8 12v4h3v-4z"/><path d="M13 12v4h3v-4z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Comerciante</h3>
+                            <p class="card-desc">Simulador de cuotas, descuentos y divisas</p>
+                        </div>
+                    </div>
+                    <a href="#comerciante" class="card-link">
+                        Ver calculadoras
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+                    </a>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 6 5 10l-2 3-3-1-3 1-2-3C7 8 9 4 12 2Z"/><circle cx="12" cy="8" r="1.5"/><path d="M10 15l-3 5M14 15l3 5"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Emprendedor</h3>
+                            <p class="card-desc">Calculadora de precio, margen y producción 3D</p>
+                        </div>
+                    </div>
+                    <a href="#emprendedor" class="card-link">
+                        Ver calculadoras
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="comerciante" class="section-panel">
+            <div class="section-head">
+                <h2 class="section-title">Apartado: Comerciante</h2>
+                <p class="section-sub">Herramientas para optimizar tus ventas y pagos</p>
+            </div>
+            <div class="calc-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Simulador de Cuotas</h3>
+                            <p class="card-desc">Calcula cada cuota de una venta financiada</p>
+                        </div>
+                    </div>
+                    <form id="formCuotas" onsubmit="calcularCuotas(event)">
+                        <div class="field">
+                            <label for="inputMonta">Monto de venta base ($)</label>
+                            <input type="number" id="inputMonta" step="0.01" placeholder="1000">
+                        </div>
+                        <div class="field">
+                            <label for="inputCuotas">Cantidad de cuotas</label>
+                            <select id="inputCuotas">
+                                <option value="3">3 cuotas</option>
+                                <option value="6">6 cuotas</option>
+                                <option value="12">12 cuotas</option>
+                                <option value="18">18 cuotas</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="inputRecargo">Recargo / Interés (%)</label>
+                            <input type="number" id="inputRecargo" step="0.1" placeholder="10" value="10">
+                        </div>
+                        <div class="result" id="resCuotas">
+                            <div class="result-label">Valor de cuota</div>
+                            <div class="result-value" id="valCuota">$0,00</div>
+                            <div class="result-meta">
+                                Total financiado: <span id="valTotal">$0,00</span>
+                                · Diferencia: <span id="valDiferencia">$0,00</span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn btn-calc">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4 7 4l5 8-5 8h10"/></svg>
+                                Calcular
+                            </button>
+                            <button type="button" class="btn btn-copy" onclick="copiarWhatsAppCuotas()">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M3 10h18"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Medios de Pago</h3>
+                            <p class="card-desc">Comparativa de precios según método de pago</p>
+                        </div>
+                    </div>
+                    <form id="formPagos" onsubmit="calcularPagos(event)">
+                        <div class="field">
+                            <label for="inputLista">Precio de lista ($)</label>
+                            <input type="number" id="inputLista" step="0.01" placeholder="1000">
+                        </div>
+                        <div class="field">
+                            <label for="inputDescuento">Descuento Efectivo (%)</label>
+                            <input type="number" id="inputDescuento" step="0.1" placeholder="10">
+                        </div>
+                        <div class="field">
+                            <label for="inputRecargoTarjeta">Recargo Tarjeta (%)</label>
+                            <input type="number" id="inputRecargoTarjeta" step="0.1" placeholder="10">
+                        </div>
+                        <div class="result" id="resPagos">
+                            <div class="result-label">Comparativa</div>
+                            <div class="res-line res-line--good">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.2"/></svg>
+                                Efectivo: <span id="valContado">$0,00</span>
+                                <span class="res-extra" id="valAhorro"></span>
+                            </div>
+                            <div class="res-line res-line--bad">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M3 10h18"/></svg>
+                                Tarjeta: <span id="valTarjeta">$0,00</span>
+                                <span class="res-extra" id="valRecargo"></span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn btn-calc">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4 7 4l5 8-5 8h10"/></svg>
+                                Calcular
+                            </button>
+                            <button type="button" class="btn btn-copy" onclick="copiarWhatsAppPagos()">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11"/><path d="M13 5l3 3-3 3"/><path d="M19 16H8"/><path d="M11 13l-3 3 3 3"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Conversión Divisas</h3>
+                            <p class="card-desc">Convierte montos entre monedas</p>
+                        </div>
+                    </div>
+                    <form id="formDivisas" onsubmit="calcularDivisas(event)">
+                        <div class="field">
+                            <label for="inputMonto">Monto a convertir ($)</label>
+                            <input type="number" id="inputMonto" step="0.01" placeholder="1000">
+                        </div>
+                        <div class="field">
+                            <label for="monedaOrig">Moneda de origen</label>
+                            <select id="monedaOrig">
+                                <option value="ARS">ARS - Pesos</option>
+                                <option value="USD">USD - Dólares</option>
+                                <option value="EUR">EUR - Euros</option>
+                                <option value="MXN">MXN - Pesos Mexicanos</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="monedaDest">Moneda de destino</label>
+                            <select id="monedaDest">
+                                <option value="USD">→ USD (Dólares)</option>
+                                <option value="ARS">→ ARS (Pesos)</option>
+                                <option value="EUR">→ EUR (Euros)</option>
+                                <option value="MXN">→ MXN (Pesos)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="cotizacion">Cotización MEP ($)</label>
+                            <input type="number" id="cotizacion" step="0.1" placeholder="2000">
+                        </div>
+                        <div class="result" id="resDivisas">
+                            <div class="result-label">Resultado</div>
+                            <div class="result-value" id="valResultado">$0,00</div>
+                            <div class="result-meta" id="avisoDivisas"></div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn btn-calc">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4 7 4l5 8-5 8h10"/></svg>
+                                Convertir
+                            </button>
+                            <button type="button" class="btn btn-copy" onclick="copiarWhatsAppDivisas()">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>        <section id="emprendedor" class="section-panel">
+            <div class="section-head">
+                <h2 class="section-title">Apartado: Emprendedor</h2>
+                <p class="section-sub">Herramientas para precios y producción 3D</p>
+            </div>
+            <div class="calc-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Precio y Margen</h3>
+                            <p class="card-desc">Calcula precio de venta y ganancia estimada</p>
+                        </div>
+                    </div>
+                    <form id="formPrecio" onsubmit="calcularPrecio(event)">
+                        <div class="field">
+                            <label for="inputCosto">Costo base ($)</label>
+                            <input type="number" id="inputCosto" step="0.01" placeholder="100">
+                        </div>
+                        <div class="field">
+                            <label for="inputMargen">Margen de ganancia (%)</label>
+                            <input type="number" id="inputMargen" step="5" placeholder="50">
+                        </div>
+                        <div class="field">
+                            <label for="inputImpuestos">Impuestos y comisiones (%)</label>
+                            <input type="number" id="inputImpuestos" step="0.1" placeholder="0">
+                        </div>
+                        <div class="result" id="resPrecio">
+                            <div class="result-label">Precio sugerido</div>
+                            <div class="result-value" id="valPrecio">$0,00</div>
+                            <div class="result-meta">
+                                Ganancia neta: <span id="valGanancia">$0,00</span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn btn-calc">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4 7 4l5 8-5 8h10"/></svg>
+                                Calcular
+                            </button>
+                            <button type="button" class="btn btn-copy" onclick="copiarWhatsAppPrecio()">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/><path d="M4 6.5 12 11l8-4.5"/><path d="M12 11v11"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Impresión 3D</h3>
+                            <p class="card-desc">Calcula costo completo de producción</p>
+                        </div>
+                    </div>
+                    <form id="formImpresion" onsubmit="calcularImpresion(event)" class="form-compact">
+                        <div class="fields-grid">
+                            <div class="field">
+                                <label for="tipoMaterial">Tipo de Material</label>
+                                <select id="tipoMaterial">
+                                    <option value="filamento">Filamento</option>
+                                    <option value="resina">Resina</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="inputMaterial">Cantidad (g/ml)</label>
+                                <input type="number" id="inputMaterial" step="0.1" placeholder="100">
+                            </div>
+                            <div class="field">
+                                <label for="inputCostoMaterial">Costo por kg/L ($)</label>
+                                <input type="number" id="inputCostoMaterial" step="0.1" placeholder="30">
+                            </div>
+                            <div class="field">
+                                <label for="inputMerma">Margen por fallas (%)</label>
+                                <input type="number" id="inputMerma" step="1" placeholder="10">
+                            </div>
+                            <div class="field field-wide">
+                                <label for="inputHoras">Tiempo de impresión</label>
+                                <div class="field-row">
+                                    <input type="number" id="inputHoras" step="1" placeholder="Horas">
+                                    <input type="number" id="inputMinutos" step="1" placeholder="Minutos">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="inputCostoHora">Costo por hora ($)</label>
+                                <input type="number" id="inputCostoHora" step="0.1" placeholder="10">
+                            </div>
+                            <div class="field">
+                                <label for="inputExtras">Extras ($)</label>
+                                <input type="number" id="inputExtras" step="0.1" placeholder="0">
+                            </div>
+                            <div class="field field-wide">
+                                <label for="inputPosHoras">Posprocesado</label>
+                                <div class="field-row">
+                                    <input type="number" id="inputPosHoras" step="1" placeholder="Horas">
+                                    <input type="number" id="inputPosMinutos" step="1" placeholder="Minutos">
+                                </div>
+                            </div>
+                            <div class="field field-wide">
+                                <label for="inputProducto">Margen del producto (%)</label>
+                                <input type="number" id="inputProducto" step="5" placeholder="100">
+                            </div>
+                        </div>
+                        <div class="result" id="resImpresion">
+                            <div class="result-label">Precio sugerido</div>
+                            <div class="result-value" id="valImpresion">$0,00</div>
+                            <div class="result-meta">
+                                Costo total de fabricación: <span id="valCostoTotal">$0,00</span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn btn-calc">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4 7 4l5 8-5 8h10"/></svg>
+                                Calcular
+                            </button>
+                            <button type="button" class="btn btn-copy" onclick="copiarWhatsAppImpresion()">
+                                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            VendeAgil — Calculadoras ágiles para comercios y emprendimientos
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
